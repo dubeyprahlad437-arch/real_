@@ -10,14 +10,18 @@ import {
   Tenant,
 } from '../types/rentease';
 
+
+const BASE = import.meta.env.BASE_URL;
+
 export const PROPERTY_IMAGE_BY_ID: Record<number, string> = {
-  1: '/src/assets/images/property_glassline_penthouse_1796281628326.jpg',
-  2: '/src/assets/images/property_oakridge_villa_1796281628815.jpg',
-  3: '/src/assets/images/property_soma_loft_1796281628134.jpg',
-  4: '/src/assets/images/property_waterfront_townhouse_1796281628152.jpg',
-  5: '/src/assets/images/property_capitol_studio_1796281627972.jpg',
-  6: '/src/assets/images/property_barton_condo_1796281629341.jpg',
+  1: `${BASE}src/assets/images/property_glassline_penthouse_1796281628326.jpg`,
+  2: `${BASE}src/assets/images/property_oakridge_villa_1796281628815.jpg`,
+  3: `${BASE}src/assets/images/property_soma_loft_1796281628134.jpg`,
+  4: `${BASE}src/assets/images/property_waterfront_townhouse_1796281628152.jpg`,
+  5: `${BASE}src/assets/images/property_capitol_studio_1796281627972.jpg`,
+  6: `${BASE}src/assets/images/property_barton_condo_1796281629341.jpg`,
 };
+
 
 export function resolvePropertyImage(property: Pick<Property, 'property_id' | 'image_url'>): string | undefined {
   if (property.image_url && property.image_url.trim().length > 0) {
